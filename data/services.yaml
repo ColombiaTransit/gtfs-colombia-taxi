@@ -1,0 +1,33 @@
+# One entry per taxi service area. Each becomes one agency, one route and one
+# demand-responsive trip over one GTFS-Flex area (data/<id>.geojson), in the
+# form OpenTripPlanner's TaxiRouting module expects (see README).
+#
+# Tariffs are official municipal tariffs; keep the source (decree) with them.
+
+feed:
+  publisher_name: ColombiaTransit
+  publisher_url: https://colombiatransit.co
+  lang: es
+  timezone: America/Bogota
+
+services:
+  - id: monteria
+    city: Montería
+    agency_name: Taxis de Montería
+    agency_url: https://www.monteria.gov.co
+    route_short_name: Taxi
+    route_long_name: Montería (tarifa oficial)
+    # GTFS extended route type 1500: Taxi Service
+    route_type: 1500
+    zone: monteria.geojson
+    start_date: 2026-01-09
+    # The decree has no end date; it applies until the next tariff decree.
+    end_date: 2027-06-30
+    source: Decreto 00010 de 2026, Alcaldía de Montería (9 de enero de 2026)
+    message: >-
+      Tarifa oficial (Decreto 00010 de 2026). Zona urbana: $11.000 hasta 4 km,
+      luego $1.000 por km, máximo $15.000. Aeropuerto Los Garzones a casco
+      urbano o Terminal de Transporte: $33.000 (hasta 15 km; luego $1.000 por km,
+      máximo $40.000); a Estadio Jaraguay: $39.000. Casco urbano a Estadio
+      Jaraguay: $17.000. Por horas: $35.000 la hora. Recargo nocturno
+      (9:00 p. m. a 5:00 a. m.): $1.000. Sin recargo domingos ni festivos.

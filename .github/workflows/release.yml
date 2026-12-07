@@ -1,0 +1,117 @@
+name: Build, validate and release GTFS
+
+# Builds gtfs-colombia-taxi.zip (GTFS-Flex taxi service areas) with
+# scripts/build.py, validates it with the MobilityData GTFS validator and
+# publishes it as release `latest`:
+#   https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/download/latest/gtfs-colombia-taxi.zip
+# The OpenTripPlanner pipeline (ColombiaTransit/otp-docker) reads that release.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/**"
+      - "requirements.txt"
+      - ".github/workflows/release.yml"
+  schedule:
+    # Monthly on the 1st, 05:00 UTC: re-validates, so an approaching end date
+    # (end_date in data/services.yaml) shows up as a failed run.
+    - cron: "0 5 1 * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: gtfs-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  GTFS_VALIDATOR_VERSION: latest
+  MIN_DAYS_VALID: "30"
+  ASSET: gtfs-colombia-taxi.zip
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build feed
+        run: |
+          pip install -r requirements.txt
+          python3 scripts/build.py --out "$ASSET"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download gtfs-validator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${GTFS_VALIDATOR_VERSION}" = "latest" ]; then
+            URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+              https://api.github.com/repos/MobilityData/gtfs-validator/releases/latest \
+              | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-cli.jar')))")
+          else
+            URL="https://github.com/MobilityData/gtfs-validator/releases/download/${GTFS_VALIDATOR_VERSION}/gtfs-validator-cli.jar"
+          fi
+          curl -fsSL -o gtfs-validator-cli.jar "$URL"
+
+      - name: Validate
+        run: java -Xmx2g -jar gtfs-validator-cli.jar -i "$ASSET" -o validation-report -c co -svu
+
+      - name: Check validation result
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, sys
+          r = json.load(open("validation-report/report.json"))
+          errors = {n["code"]: n["totalNotices"] for n in r["notices"] if n["severity"] == "ERROR"}
+          warnings = sum(n["totalNotices"] for n in r["notices"] if n["severity"] == "WARNING")
+          end = (r["summary"].get("feedInfo") or {}).get("feedServiceWindowEnd")
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+          min_days = int(os.environ["MIN_DAYS_VALID"])
+          lines = [f"Errors: {sum(errors.values())}", f"Warnings: {warnings}", f"Service until: {end}"]
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### GTFS validation\n\n" + "\n".join(f"- {l}" for l in lines) + "\n")
+          ok = True
+          if errors:
+              print(f"::error::Validation errors: {errors}")
+              ok = False
+          if not end or dt.date.fromisoformat(end) < today + dt.timedelta(days=min_days):
+              print(f"::error::Service ends {end}; update end_date in data/services.yaml")
+              ok = False
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: validation-report
+          path: validation-report/
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest taxi feed
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            GTFS-Flex feed with taxi service areas and official tariffs, built from
+            commit `${{ github.sha }}` and validated with the MobilityData GTFS
+            validator (see `report.html`). For OpenTripPlanner's TaxiRouting module
+            (`isTaxiData: true`).
+          files: |
+            ${{ env.ASSET }}
+            validation-report/report.json
+            validation-report/report.html
