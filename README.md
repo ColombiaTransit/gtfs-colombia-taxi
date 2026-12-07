@@ -13,6 +13,8 @@ Latest feed: `https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/dow
 | id | Area | Tariffs |
 |---|---|---|
 | `bogota` | Bogotá: urban area (*Bogotá ciudad*), including El Dorado (BOG) and the bus terminals | Decreto Distrital 042 de 2026 |
+| `medellin` | Medellín: urban perimeter and José María Córdova airport (MDE, Rionegro) | Resolución 202650004167 de 2026 |
+| `cali` | Cali: urban area (*Cali ciudad*); not the airport (Palmira) | Decreto 4112.010.20.1084 de 2025 |
 | `monteria` | Montería: urban perimeter, Los Garzones airport (MTR), Estadio Jaraguay | Decreto 00010 de 2026 |
 
 ## How the feed is built
@@ -43,6 +45,24 @@ release `latest`. It also runs monthly and fails when `end_date` is less than
   24 s waiting; start $4.500; minimum $8.000; surcharges airport / Puente
   Aéreo $8.000, night (19:00–06:00), Sunday or holiday $3.800, door to door
   $1.400. Ordered by app: $1.625 per km, start $4.600, minimum $8.100.
+
+## Medellín
+
+- Area: OpenStreetMap relation 3541280 (*Perímetro Urbano Medellín*) plus
+  100 m, and the aerodrome MDE plus 500 m. Bello, Envigado, Itagüí and the
+  other municipalities of the Valle de Aburrá are not included.
+- Tariffs (from 2 February 2026, Alcaldía de Medellín): start $5.900, $200
+  per 82 m, waiting $300 per minute, minimum $8.300, per hour $35.800; fixed
+  fare Medellín – José María Córdova airport $132.000.
+
+## Cali
+
+- Area: OpenStreetMap relation 8811628 (*Cali ciudad*) plus 100 m. The
+  airport Alfonso Bonilla Aragón lies in Palmira, with other tariffs, and is
+  not included.
+- Tariffs (Decreto 4112.010.20.1084 de 2025, 27 December 2025, basic level):
+  start $3.700, $150 per 80 m, minimum $7.100; night (19:00–06:00), Sunday
+  or holiday surcharge $1.800.
 
 ## Montería
 
