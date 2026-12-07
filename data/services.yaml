@@ -120,3 +120,77 @@ services:
       cada 100 m o cada 40 segundos de espera; carrera mínima $8.600; más los
       recargos nocturno, dominical y festivo de la tarjeta de control. Tarifa
       fija Santa Marta – Aeropuerto Simón Bolívar: $40.136.
+
+  - id: cartagena
+    city: Cartagena
+    agency_name: Taxis de Cartagena
+    agency_url: https://www.transitocartagena.gov.co
+    info_url: https://www.cartagena.gov.co/noticias/distrito-fija-nuevas-tarifas-para-el-servicio-publico-taxi-cartagena
+    route_short_name: Taxi
+    route_long_name: Cartagena (tarifa oficial)
+    route_type: 1500
+    zone: cartagena.geojson
+    start_date: 2026-03-02
+    end_date: 2027-06-30
+    source: Decreto 0051 de 2026, Alcaldía Mayor de Cartagena de Indias
+    message: >-
+      Tarifa oficial 2026 (Decreto 0051 de 2026): tarifa mínima $12.250;
+      recargo nocturno $1.100 (7:00 p. m. a 5:00 a. m.). Desde el Aeropuerto
+      Rafael Núñez rigen tarifas fijas por zona, publicadas en el punto de
+      despacho de taxis del aeropuerto.
+
+  - id: pereira
+    city: Pereira
+    agency_name: Taxis del Área Metropolitana Centro Occidente
+    agency_url: https://www.amco.gov.co
+    info_url: https://www.pereira.gov.co/publicaciones/10834/el-area-metropolitana-centro-occidente-anuncio-el-ajuste-de-la-tarifa-del-transporte-publico-2026/
+    route_short_name: Taxi
+    route_long_name: Pereira y Dosquebradas (tarifa oficial)
+    route_type: 1500
+    zone: pereira.geojson
+    start_date: 2026-02-09
+    end_date: 2027-06-30
+    source: Ajuste tarifario 2026 del Área Metropolitana Centro Occidente (AMCO), vigente desde el 9 de febrero de 2026
+    message: >-
+      Tarifa oficial 2026 del Área Metropolitana Centro Occidente (Pereira,
+      Dosquebradas, La Virginia): taxi con taxímetro, carrera mínima $7.300,
+      más los recargos de la tarjeta de control (nocturno, dominical y
+      festivo, Aeropuerto Matecaña).
+
+  - id: pasto
+    city: Pasto
+    agency_name: Taxis de Pasto
+    agency_url: https://www.pasto.gov.co
+    route_short_name: Taxi
+    route_long_name: Pasto (tarifa oficial)
+    route_type: 1500
+    zone: pasto.geojson
+    start_date: 2025-11-26
+    end_date: 2027-06-30
+    source: Decreto 0264 de 2025, Alcaldía de Pasto (26 de noviembre de 2025)
+    message: >-
+      Tarifa oficial (Decreto 0264 de 2025), sin taxímetro: carrera ordinaria
+      $7.500 (entre barrios no periféricos o de periférico a no periférico);
+      carrera especial $8.000; carrera súper $9.000 (entre dos barrios
+      periféricos). Recargos: domingos y festivos $800, puerta a puerta $1.000,
+      además del recargo nocturno. Servicio expreso al Aeropuerto Antonio
+      Nariño (Chachagüí): $64.000.
+
+  - id: popayan
+    city: Popayán
+    agency_name: Taxis de Popayán
+    agency_url: https://www.popayan.gov.co
+    info_url: https://www.popayan.gov.co/NuestraAlcaldia/Normatividad/Decreto_20261000001075_Del_11_De_Marzo_De_2026_Tarifas_De_Servicio_De_Taxi.pdf
+    route_short_name: Taxi
+    route_long_name: Popayán (tarifa oficial)
+    route_type: 1500
+    zone: popayan.geojson
+    start_date: 2026-03-20
+    end_date: 2027-06-30
+    source: Decreto 20261000001075 de 2026, Alcaldía de Popayán (11 de marzo de 2026, vigente desde el 20 de marzo)
+    message: >-
+      Tarifa oficial (Decreto 20261000001075 de 2026), taxi con taxímetro:
+      arranque $3.025; $121 cada 80 m o cada 60 segundos de espera; carrera
+      mínima $6.900. Recargos: nocturno (7:00 p. m. a 6:00 a. m.) $800;
+      domingos y festivos $900; puerta a puerta $600; aeropuerto $1.500;
+      zona rural $3.200.

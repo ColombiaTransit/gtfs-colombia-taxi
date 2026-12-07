@@ -17,6 +17,10 @@ Latest feed: `https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/dow
 | `cali` | Cali: urban area (*Cali ciudad*); not the airport (Palmira) | Decreto 4112.010.20.1084 de 2025 |
 | `bucaramanga` | Bucaramanga metropolitan area: Bucaramanga, Floridablanca, Girón, Piedecuesta and Palonegro airport (BGA) | Acuerdo Metropolitano 003 de 2026 |
 | `santa_marta` | Santa Marta: urban perimeter (with El Rodadero) and Simón Bolívar airport (SMR) | Decreto Distrital 235 de 2026 |
+| `cartagena` | Cartagena: urban area served by Transcaribe and Rafael Núñez airport (CTG) | Decreto 0051 de 2026 |
+| `pereira` | Pereira and Dosquebradas with Matecaña airport (PEI) | AMCO tariff adjustment 2026 |
+| `pasto` | Pasto: urban perimeter and Antonio Nariño airport (PSO, Chachagüí) | Decreto 0264 de 2025 |
+| `popayan` | Popayán: urban perimeter and Guillermo León Valencia airport (PPN) | Decreto 20261000001075 de 2026 |
 | `monteria` | Montería: urban perimeter, Los Garzones airport (MTR), Estadio Jaraguay | Decreto 00010 de 2026 |
 
 ## How the feed is built
@@ -87,6 +91,27 @@ release `latest`. It also runs monthly and fails when `end_date` is less than
   (amounts differ between sources, so not in the text yet); fixed fare
   Santa Marta – Simón Bolívar airport $40.136.
 
+## Cartagena, Pereira, Pasto, Popayán
+
+- Cartagena has no urban perimeter in OpenStreetMap: the area is a 700 m
+  buffer around the Transcaribe stops, shrunk by 300 m and clipped to the
+  district, plus the airport. Tariffs (Decreto 0051 de 2026): minimum
+  $12.250, night surcharge $1.100 (19:00–05:00); fixed airport fares per
+  zone are posted at the airport (not yet in the text).
+- Pereira: OpenStreetMap relation 7812146 (*Perimetro Urbano Pereira*) +100 m,
+  3 km around the centre of Dosquebradas within its municipality, and 800 m
+  around the airport stop (no aerodrome polygon in OpenStreetMap). Tariffs
+  (AMCO, from 9 February 2026): minimum $7.300; surcharges per the *tarjeta
+  de control*.
+- Pasto: relation 13993673 (*Perímetro Urbano Pasto*) +100 m and the airport.
+  Tariffs (Decreto 0264 de 2025, no taximeter): ordinary $7.500, special
+  $8.000, super $9.000; Sunday/holiday $800, door to door $1.000; express to
+  the airport $64.000.
+- Popayán: relation 13111838 (*Perímetro Urbano Popayán*) +100 m and the
+  airport. Tariffs (Decreto 20261000001075 de 2026, from 20 March 2026): start
+  $3.025, $121 per 80 m or 60 s, minimum $6.900; night (19:00–06:00) $800,
+  Sunday/holiday $900, door to door $600, airport $1.500, rural zone $3.200.
+
 ## Montería
 
 - Area: OpenStreetMap relation 14702718 (*Perímetro Urbano Montería*) plus
@@ -101,6 +126,9 @@ release `latest`. It also runs monthly and fails when `end_date` is less than
   night surcharge (21:00–05:00) $1.000; no Sunday or holiday surcharge.
 - The decree has no end date: `end_date` is set to 2027-06-30. Update the
   tariffs and dates when a new decree is issued.
+
+Not yet: Barranquilla (only the 2025 resolution found), Ibagué and
+Valledupar (decree not confirmed).
 
 ## Adding an area
 
