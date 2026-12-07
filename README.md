@@ -15,6 +15,8 @@ Latest feed: `https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/dow
 | `bogota` | Bogotá: urban area (*Bogotá ciudad*), including El Dorado (BOG) and the bus terminals | Decreto Distrital 042 de 2026 |
 | `medellin` | Medellín: urban perimeter and José María Córdova airport (MDE, Rionegro) | Resolución 202650004167 de 2026 |
 | `cali` | Cali: urban area (*Cali ciudad*); not the airport (Palmira) | Decreto 4112.010.20.1084 de 2025 |
+| `bucaramanga` | Bucaramanga metropolitan area: Bucaramanga, Floridablanca, Girón, Piedecuesta and Palonegro airport (BGA) | Acuerdo Metropolitano 003 de 2026 |
+| `santa_marta` | Santa Marta: urban perimeter (with El Rodadero) and Simón Bolívar airport (SMR) | Decreto Distrital 235 de 2026 |
 | `monteria` | Montería: urban perimeter, Los Garzones airport (MTR), Estadio Jaraguay | Decreto 00010 de 2026 |
 
 ## How the feed is built
@@ -63,6 +65,27 @@ release `latest`. It also runs monthly and fails when `end_date` is less than
 - Tariffs (Decreto 4112.010.20.1084 de 2025, 27 December 2025, basic level):
   start $3.700, $150 per 80 m, minimum $7.100; night (19:00–06:00), Sunday
   or holiday surcharge $1.800.
+
+## Bucaramanga
+
+- Area: OpenStreetMap relations 13473403 (*Perímetro Urbano Bucaramanga*)
+  and 19977955 (*Perímetro Urbano de Floridablanca*) plus 100 m; Girón and
+  Piedecuesta have no urban perimeter in OpenStreetMap, so 2,5 km around
+  their centres within each municipality; the aerodrome BGA (Lebrija) plus
+  500 m.
+- Tariffs (Acuerdo Metropolitano 003 de 2026, from 5 January 2026, the same
+  in the four municipalities): taximeter; minimum $9.100, minimum with night
+  surcharge $10.200, minimum to Palonegro airport $21.000. The unit value is
+  not in the sources found yet.
+
+## Santa Marta
+
+- Area: OpenStreetMap relation 13994662 (*Perímetro Urbano Santa Marta*) plus
+  100 m and the aerodrome SMR plus 500 m. Taganga lies outside the perimeter.
+- Tariffs (Decreto Distrital 235 de 2026, 23 January 2026): unit $121 per
+  100 m or 40 s waiting, minimum $8.600, night / Sunday / holiday surcharges
+  (amounts differ between sources, so not in the text yet); fixed fare
+  Santa Marta – Simón Bolívar airport $40.136.
 
 ## Montería
 
