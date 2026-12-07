@@ -12,6 +12,7 @@ Latest feed: `https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/dow
 
 | id | Area | Tariffs |
 |---|---|---|
+| `bogota` | Bogotá: urban area (*Bogotá ciudad*), including El Dorado (BOG) and the bus terminals | Decreto Distrital 042 de 2026 |
 | `monteria` | Montería: urban perimeter, Los Garzones airport (MTR), Estadio Jaraguay | Decreto 00010 de 2026 |
 
 ## How the feed is built
@@ -31,6 +32,17 @@ The workflow *Build, validate and release GTFS* builds the feed on every
 change, validates it with the MobilityData GTFS validator and updates the
 release `latest`. It also runs monthly and fails when `end_date` is less than
 30 days away.
+
+## Bogotá
+
+- Area: OpenStreetMap relation 7426387 (*Bogotá ciudad*) plus 100 m,
+  simplified to 20 m. Soacha and the other neighbouring municipalities have
+  their own tariffs and are not included.
+- Tariffs (Decreto Distrital 042 de 2026, in force 12 February 2026, basic
+  taxi without the *excelencia operacional* factor): unit $159 per 100 m or
+  24 s waiting; start $4.500; minimum $8.000; surcharges airport / Puente
+  Aéreo $8.000, night (19:00–06:00), Sunday or holiday $3.800, door to door
+  $1.400. Ordered by app: $1.625 per km, start $4.600, minimum $8.100.
 
 ## Montería
 

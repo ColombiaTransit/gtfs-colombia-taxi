@@ -31,3 +31,23 @@ services:
       máximo $40.000); a Estadio Jaraguay: $39.000. Casco urbano a Estadio
       Jaraguay: $17.000. Por horas: $35.000 la hora. Recargo nocturno
       (9:00 p. m. a 5:00 a. m.): $1.000. Sin recargo domingos ni festivos.
+
+  - id: bogota
+    city: Bogotá
+    agency_name: Taxis de Bogotá
+    agency_url: https://www.movilidadbogota.gov.co
+    info_url: https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=192138
+    route_short_name: Taxi
+    route_long_name: Bogotá (tarifa oficial)
+    route_type: 1500
+    zone: bogota.geojson
+    start_date: 2026-02-12
+    end_date: 2027-06-30
+    source: Decreto Distrital 042 de 2026 (12 de febrero de 2026), nivel básico
+    message: >-
+      Tarifa oficial (Decreto 042 de 2026), taxi básico con taxímetro: unidad
+      de $159 cada 100 m o cada 24 segundos de espera; arranque $4.500; carrera
+      mínima $8.000. Recargos: hacia o desde el Aeropuerto El Dorado o el
+      Puente Aéreo $8.000; nocturno (7:00 p. m. a 6:00 a. m.), dominical o
+      festivo $3.800; puerta a puerta $1.400. Pedido por aplicación: $1.625 por
+      km, arranque $4.600, carrera mínima $8.100.
