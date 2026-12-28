@@ -194,3 +194,78 @@ services:
       mínima $6.900. Recargos: nocturno (7:00 p. m. a 6:00 a. m.) $800;
       domingos y festivos $900; puerta a puerta $600; aeropuerto $1.500;
       zona rural $3.200.
+
+  - id: villavicencio
+    city: Villavicencio
+    agency_name: Taxis de Villavicencio
+    agency_url: https://villavicencio.gov.co
+    info_url: https://villavicencio.gov.co/alcaldia-de-villavicencio-establece-nuevas-tarifas-del-servicio-de-taxi-para-2026/
+    route_short_name: Taxi
+    route_long_name: Villavicencio (tarifa oficial)
+    route_type: 1500
+    zone: villavicencio.geojson
+    start_date: 2026-01-26
+    end_date: 2027-06-30
+    source: Decreto 013 de 2026, Alcaldía de Villavicencio (tarifas en aplicación desde el 26 de enero de 2026)
+    message: >-
+      Tarifa oficial 2026 (Decreto 013 de 2026), taxi con taxímetro: arranque
+      $3.100; $120 cada 80 m o cada 30 segundos de espera; carrera mínima
+      $6.700 (hasta 2,4 km). Recargos: nocturno (7:00 p. m. a 6:00 a. m.)
+      $1.100; dominical $1.100; hacia o desde el aeropuerto $3.000; desde el
+      Terminal de Transporte $1.000; fuera del perímetro urbano $3.000; por
+      radio operador o aplicación $1.000. Hora contratada: $30.000.
+
+  - id: ibague
+    city: Ibagué
+    agency_name: Taxis de Ibagué
+    agency_url: https://www.ibague.gov.co
+    route_short_name: Taxi
+    route_long_name: Ibagué (tarifa oficial)
+    route_type: 1500
+    zone: ibague.geojson
+    start_date: 2026-12-21
+    end_date: 2027-06-30
+    source: Decreto 1000-0845 de 2026, Alcaldía de Ibagué (21 de diciembre de 2026)
+    message: >-
+      Tarifa oficial 2027 (Decreto 1000-0845 de 2026), taxi con taxímetro:
+      arranque $4.600; $120 cada 80 m; $110 cada 40 segundos de espera; carrera
+      mínima $7.000. Recargos: nocturno (7:00 p. m. a 6:00 a. m.) $1.000;
+      domingos y festivos $900; servicio al aeropuerto $7.000; por
+      radioteléfono o plataforma $800.
+
+  - id: neiva
+    city: Neiva
+    agency_name: Taxis de Neiva
+    agency_url: https://www.alcaldianeiva.gov.co
+    info_url: https://www.alcaldianeiva.gov.co/NuestraAlcaldia/SalaDePrensa/Paginas/Conozca-las-nuevas-tarifas-para-el-servicio-de-taxi-en-Neiva.aspx
+    route_short_name: Taxi
+    route_long_name: Neiva (tarifa oficial)
+    route_type: 1500
+    zone: neiva.geojson
+    start_date: 2026-03-14
+    end_date: 2027-06-30
+    source: Decreto 0092 de 2026, Alcaldía de Neiva (13 de marzo de 2026, vigente desde el 14 de marzo)
+    message: >-
+      Tarifa oficial 2026 (Decreto 0092 de 2026), taxi con taxímetro: arranque
+      $2.000; $137 cada 57 m o cada 35 segundos de espera; carrera mínima
+      $6.300 (hasta 1.789 m). Recargos: nocturno (8:00 p. m. a 5:00 a. m.),
+      dominical o festivo $1.300; desde el Aeropuerto Benito Salas $2.000;
+      terminal $1.200. Por horas: $35.000 la hora.
+
+  - id: cucuta
+    city: Cúcuta
+    agency_name: Taxis del Área Metropolitana de Cúcuta
+    agency_url: https://amc.gov.co
+    route_short_name: Taxi
+    route_long_name: Cúcuta, Los Patios y Villa del Rosario (tarifa oficial)
+    route_type: 1500
+    zone: cucuta.geojson
+    start_date: 2026-03-18
+    end_date: 2027-06-30
+    source: Tarifas 2026 del Área Metropolitana de Cúcuta (AMC), anunciadas el 18 de marzo de 2026
+    message: >-
+      Tarifa oficial 2026 del Área Metropolitana de Cúcuta, taxi con
+      taxímetro: arranque $4.500; $83 cada 50 m o cada 25 segundos de espera;
+      carrera mínima $8.000. Recargos: nocturno (7:01 p. m. a 4:59 a. m.)
+      $2.000; dominical o festivo $2.000; aeropuerto $5.000; desde el terminal
+      de transporte $2.000; puerta a puerta $700. Por horas: $37.000 la hora.
