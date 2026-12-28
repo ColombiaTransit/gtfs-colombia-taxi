@@ -22,6 +22,10 @@ Latest feed: `https://github.com/ColombiaTransit/gtfs-colombia-taxi/releases/dow
 | `pasto` | Pasto: urban perimeter and Antonio Nariño airport (PSO, Chachagüí) | Decreto 0264 de 2025 |
 | `popayan` | Popayán: urban perimeter and Guillermo León Valencia airport (PPN) | Decreto 20261000001075 de 2026 |
 | `monteria` | Montería: urban perimeter, Los Garzones airport (MTR), Estadio Jaraguay | Decreto 00010 de 2026 |
+| `villavicencio` | Villavicencio: urban area and Vanguardia airport (VVC) | Decreto 013 de 2026 |
+| `ibague` | Ibagué: urban area and Perales airport (IBE) | Decreto 1000-0845 de 2026 |
+| `neiva` | Neiva: urban area and Benito Salas airport (NVA) | Decreto 0092 de 2026 |
+| `cucuta` | Cúcuta, Los Patios and Villa del Rosario with Camilo Daza airport (CUC) | AMC tariffs of March 2026 |
 
 ## How the feed is built
 
@@ -127,8 +131,41 @@ release `latest`. It also runs monthly and fails when `end_date` is less than
 - The decree has no end date: `end_date` is set to 2027-06-30. Update the
   tariffs and dates when a new decree is issued.
 
-Not yet: Barranquilla (only the 2025 resolution found), Ibagué and
-Valledupar (decree not confirmed).
+## Villavicencio, Ibagué, Neiva, Cúcuta
+
+- Area: built from the stops of the city's own feed (`gtfs-villavicencio`,
+  `Gtfs-ibaque`, `gtfs-neiva`, `gtfs-cucuta`): a 700 m buffer without the narrow
+  corridors along rural roads, shrunk by 300 m, largest part only, plus 800 m
+  around the airport. The bus terminals are inside. It is an approximation, not
+  the legal urban perimeter; replace it with the OpenStreetMap perimeter where
+  one exists.
+- Neiva leaves out the stops west of the Magdalena river (Amborco, Palermo).
+  Cúcuta is clipped to the Colombian border; El Zulia and San Cayetano are not
+  included.
+- Villavicencio (Decreto 013 de 2026, municipal website): start $3.100, $120
+  per 80 m or 30 s, minimum $6.700 (2,4 km); night (19:00–06:00) $1.100, Sunday
+  $1.100, airport $3.000, from the bus terminal $1.000, outside the urban
+  perimeter $3.000, radio or app $1.000; per hour $30.000.
+- Ibagué (Decreto 1000-0845 of 21 December 2026, from
+  [El Nuevo Día](https://www.elnuevodia.com.co/ibague/asi-quedaron-las-tarifas-de-taxi-en-ibague-para-2027-542413)):
+  start $4.600, $120 per 80 m, $110 per 40 s, minimum $7.000; night
+  (19:00–06:00) $1.000, Sunday/holiday $900, airport $7.000, radio or app $800.
+  A taxi whose taximeter is not updated yet must still charge the old tariff.
+- Neiva (Decreto 0092 of 13 March 2026, from
+  [Neiva Estéreo](https://neivaestereo.co/definidas-las-nuevas-tarifas-para-taxis-en-neiva/)):
+  start $2.000, $137 per 57 m or 35 s, minimum $6.300 (1.789 m); night
+  (20:00–05:00), Sunday or holiday $1.300, from the airport $2.000, terminal
+  $1.200; per hour $35.000.
+- Cúcuta (AMC, 18 March 2026, from
+  [La Opinión](https://www.laopinion.co/cucuta/pilas-suben-el-pasaje-de-buseta-y-la-minima-de-taxi-en-cucuta-y-su-area-metropolitana);
+  number of the act not found): start $4.500, $83 per 50 m or 25 s, minimum
+  $8.000; night (19:01–04:59) $2.000, Sunday/holiday $2.000, airport $5.000,
+  from the bus terminal $2.000, door to door $700; per hour $37.000.
+
+Not yet: Armenia (Decreto 379 de 2026, from 2 January 2027; airport surcharge
+not found), Manizales (new decree expected around New Year), Barranquilla
+(minimum $7.500; number of the resolution and airport tariff not found) and
+Valledupar (nothing found).
 
 ## Adding an area
 
